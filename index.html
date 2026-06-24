@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kẻ Bị Săn V1</title>
+
+<style>
+body{
+    background:#111;
+    color:white;
+    text-align:center;
+    font-family:Arial;
+    padding-top:30px;
+}
+
+input{
+    padding:10px;
+    font-size:18px;
+    width:220px;
+}
+
+button{
+    padding:10px 20px;
+    margin:10px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+#roleBox{
+    width:250px;
+    height:150px;
+    margin:20px auto;
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    font-weight:bold;
+    background:#333;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎯 KẺ BỊ SĂN V1</h1>
+
+<input id="playerName" placeholder="Nhập tên">
+<br>
+
+<button onclick="gachaRole()">Gacha Vai Trò</button>
+
+<h2 id="name"></h2>
+
+<div id="roleBox">?</div>
+
+<script>
+
+function gachaRole(){
+
+    let name =
+        document.getElementById("playerName").value;
+
+    if(name == ""){
+        alert("Hãy nhập tên!");
+        return;
+    }
+
+    let roles = [
+        {
+            role:"🔴 SÁT THỦ",
+            color:"red"
+        },
+        {
+            role:"🐺 SÓI",
+            color:"red"
+        },
+        {
+            role:"🟢 DÂN THƯỜNG",
+            color:"green"
+        },
+        {
+            role:"🔵 THÁM TỬ",
+            color:"deepskyblue"
+        },
+        {
+            role:"🚓 CẢNH SÁT",
+            color:"deepskyblue"
+        }
+    ];
+
+    let randomRole =
+        roles[Math.floor(Math.random()*roles.length)];
+
+    document.getElementById("name").innerHTML =
+        "👤 " + name;
+
+    let box =
+        document.getElementById("roleBox");
+
+    box.innerHTML =
+        randomRole.role;
+
+    box.style.background =
+        randomRole.color;
+
+    localStorage.setItem(
+        "role",
+        randomRole.role
+    );
+
+    localStorage.setItem(
+        "player",
+        name
+    );
+}
+
+window.onload = function(){
+
+    let savedRole =
+        localStorage.getItem("role");
+
+    let savedName =
+        localStorage.getItem("player");
+
+    if(savedRole){
+
+        document.getElementById("name")
+        .innerHTML = "👤 " + savedName;
+
+        document.getElementById("roleBox")
+        .innerHTML = savedRole;
+    }
+}
+</script>
+
+</body>
+</html>
